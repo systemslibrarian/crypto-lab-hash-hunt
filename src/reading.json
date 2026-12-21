@@ -1,0 +1,18 @@
+[
+  {
+    "label": "SHA-256 construction",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "The hash-function standard for SHA-256."
+  },
+  {
+    "doi": "10.17487/RFC2104",
+    "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997.",
+    "catalogId": "CL20103",
+    "checkedUtc": "2026-12-21",
+    "label": "HMAC construction",
+    "note": "The keyed-hash authentication specification for the HMAC component."
+  }
+]

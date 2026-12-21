@@ -115,3 +115,14 @@ The full lookup is named Bcrypt Forge’s Scenario B; Hash Zoo, DNSSEC Chain, Fe
 Counts are obtained with `npx vitest list --json`, `npm test` (which expands parameter rows to 37), `npx playwright test --list` (23 claims plus two accessibility drives), and the 24-entry `scripts/mutations.json`. No tests are skipped. Local browser runs can select an installed Chromium with `CHROMIUM_PATH`; the registered port, deployment workflow, header and theme pin are unchanged.
 
 Mutation restoration hashes the JavaScript files listed by each fresh Vite build manifest. Unreferenced files left by browser artifact collection are excluded; baseline, mutant and restored builds still have to satisfy every assertion and hash check.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **SHA-256 construction.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function standard for SHA-256.
+- **HMAC construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The keyed-hash authentication specification for the HMAC component.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
