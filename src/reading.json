@@ -14,5 +14,53 @@
     "checkedUtc": "2026-12-21",
     "label": "HMAC construction",
     "note": "The keyed-hash authentication specification for the HMAC component."
+  },
+  {
+    "label": "Parallel collision search",
+    "citation": "P. C. van Oorschot, M. J. Wiener. Parallel Collision Search with Cryptanalytic Applications. Journal of Cryptology 12(1), 1999.",
+    "doi": "10.1007/pl00003816",
+    "catalogId": "CL18694",
+    "checkedUtc": "2026-12-23",
+    "note": "Runs collision search in parallel for cryptanalytic attacks, the scaling step after the single-machine birthday and Floyd searches of the collision hunt, which the lab names but does not implement."
+  },
+  {
+    "label": "Meaningful-collision attack on signatures",
+    "citation": "G. Yuval. How to Swindle Rabin. Cryptologia 3(3), 1979.",
+    "doi": "10.1080/0161-117991854025",
+    "catalogId": "CL24817",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows a computational short-cut that can compromise Rabin's digital signature system; the lab cites it for the meaningful forgery, where a tag approved on one letter also verifies on its colliding twin."
+  },
+  {
+    "label": "Hellman's time-memory trade-off",
+    "citation": "M. E. Hellman. A Cryptanalytic Time-Memory Trade-Off. IEEE Transactions on Information Theory 26(4), 1980.",
+    "doi": "10.1109/tit.1980.1056220",
+    "catalogId": "CL18642",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers a key of any N-key cryptosystem in about N^(2/3) operations with N^(2/3) words of memory after an N-operation precomputation, between exhaustive search and full table lookup; the chained tables exhibit runs this trade-off as Hellman tables against the shortened hash."
+  },
+  {
+    "label": "Faster time-memory trade-off",
+    "citation": "P. Oechslin. Making a Faster Cryptanalytic Time-Memory Trade-Off. Advances in Cryptology - CRYPTO 2003, 2003.",
+    "doi": "10.1007/978-3-540-45146-4_36",
+    "catalogId": "CL16193",
+    "checkedUtc": "2026-12-23",
+    "note": "Proposes a faster cryptanalytic time-memory trade-off; read it beside the chained tables exhibit, which builds Hellman and rainbow chains over the same shortened hash, and the salt experiment, where fresh salts stop a precomputed table from being reused."
+  },
+  {
+    "label": "Multicollisions and cascaded hashes",
+    "citation": "A. Joux. Multicollisions in Iterated Hash Functions. Application to Cascaded Constructions. Advances in Cryptology - CRYPTO 2004, 2004.",
+    "doi": "10.1007/978-3-540-28628-8_19",
+    "catalogId": "CL14314",
+    "checkedUtc": "2026-12-23",
+    "note": "Studies multicollisions in iterated hash functions and applies them to cascaded constructions; the multicollision exhibit chains b compression collisions into 2^b same-digest messages and uses them to collide H1‖H2."
+  },
+  {
+    "label": "Keyed hashing for hash tables",
+    "citation": "J.-P. Aumasson, D. J. Bernstein. SipHash: A Fast Short-Input PRF. Progress in Cryptology - INDOCRYPT 2012, 2012.",
+    "doi": "10.1007/978-3-642-34931-7_28",
+    "catalogId": "EP2012-0351",
+    "checkedUtc": "2026-12-23",
+    "note": "Defines SipHash, a fast pseudorandom function for short inputs; the hash-table flood cites it for keyed bucket mappings, while the flood's keyed comparison itself uses HMAC-SHA-256."
   }
 ]

@@ -39,6 +39,110 @@
       "catalogId": "CL20103",
       "catalogRowAtCheck": 44903,
       "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997."
+    },
+    {
+      "catalogId": "CL18694",
+      "doi": "10.1007/pl00003816",
+      "title": "Parallel Collision Search with Cryptanalytic Applications",
+      "authors": [
+        "Paul C. van Oorschot",
+        "Michael J. Wiener"
+      ],
+      "year": 1999,
+      "venue": "Journal of Cryptology",
+      "volume": "12",
+      "issue": "1",
+      "pages": "1-28",
+      "publisher": "Springer Science+Business Media",
+      "citation": "P. C. van Oorschot, M. J. Wiener. Parallel Collision Search with Cryptanalytic Applications. Journal of Cryptology 12(1), 1999.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/pl00003816",
+      "note": "OpenAlex has no abstract for this DOI; the note rests on the title and the lab's own text."
+    },
+    {
+      "catalogId": "CL24817",
+      "doi": "10.1080/0161-117991854025",
+      "title": "HOW TO SWINDLE RABIN",
+      "authors": [
+        "Gideon Yuval"
+      ],
+      "year": 1979,
+      "venue": "Cryptologia",
+      "volume": "3",
+      "issue": "3",
+      "pages": "187-191",
+      "publisher": "Taylor & Francis",
+      "citation": "G. Yuval. How to Swindle Rabin. Cryptologia 3(3), 1979.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-117991854025",
+      "note": "Note checked against the OpenAlex abstract and the lab's own citation of this paper for meaningful collisions."
+    },
+    {
+      "catalogId": "CL18642",
+      "doi": "10.1109/tit.1980.1056220",
+      "title": "A cryptanalytic time-memory trade-off",
+      "authors": [
+        "Martin E. Hellman"
+      ],
+      "year": 1980,
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": "26",
+      "issue": "4",
+      "pages": "401-406",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "citation": "M. E. Hellman. A Cryptanalytic Time-Memory Trade-Off. IEEE Transactions on Information Theory 26(4), 1980.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tit.1980.1056220",
+      "note": "Note checked against the OpenAlex abstract."
+    },
+    {
+      "catalogId": "CL16193",
+      "doi": "10.1007/978-3-540-45146-4_36",
+      "title": "Making a Faster Cryptanalytic Time-Memory Trade-Off",
+      "authors": [
+        "Philippe Oechslin"
+      ],
+      "year": 2003,
+      "venue": "Advances in Cryptology - CRYPTO 2003 (Lecture Notes in Computer Science)",
+      "pages": "617-630",
+      "publisher": "Springer Science+Business Media",
+      "citation": "P. Oechslin. Making a Faster Cryptanalytic Time-Memory Trade-Off. Advances in Cryptology - CRYPTO 2003, 2003.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-45146-4_36",
+      "note": "OpenAlex has no abstract for this DOI; the note rests on the title and the lab's own text."
+    },
+    {
+      "catalogId": "CL14314",
+      "doi": "10.1007/978-3-540-28628-8_19",
+      "title": "Multicollisions in Iterated Hash Functions. Application to Cascaded Constructions",
+      "authors": [
+        "Antoine Joux"
+      ],
+      "year": 2004,
+      "venue": "Advances in Cryptology - CRYPTO 2004 (Lecture Notes in Computer Science)",
+      "pages": "306-316",
+      "publisher": "Springer Science+Business Media",
+      "citation": "A. Joux. Multicollisions in Iterated Hash Functions. Application to Cascaded Constructions. Advances in Cryptology - CRYPTO 2004, 2004.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-28628-8_19",
+      "note": "OpenAlex has no abstract for this DOI; the note rests on the title and the lab's own text."
+    },
+    {
+      "catalogId": "EP2012-0351",
+      "doi": "10.1007/978-3-642-34931-7_28",
+      "title": "SipHash: A Fast Short-Input PRF",
+      "authors": [
+        "Jean-Philippe Aumasson",
+        "Daniel J. Bernstein"
+      ],
+      "year": 2012,
+      "venue": "Progress in Cryptology - INDOCRYPT 2012 (Lecture Notes in Computer Science)",
+      "pages": "489-508",
+      "publisher": "Springer Science+Business Media",
+      "citation": "J.-P. Aumasson, D. J. Bernstein. SipHash: A Fast Short-Input PRF. Progress in Cryptology - INDOCRYPT 2012, 2012.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-34931-7_28",
+      "note": "OpenAlex has no abstract for this DOI; the note rests on the title and the lab's own text."
     }
   ]
 }
