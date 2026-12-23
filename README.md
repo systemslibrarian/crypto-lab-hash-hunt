@@ -53,12 +53,6 @@ npm ci
 npm run dev
 ```
 
-## Related Demos
-
-[Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/), [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/), [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/), [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/), [Log Forge](https://systemslibrarian.github.io/crypto-lab-log-forge/).
-
-Source review used the sibling commits pinned in the brief. Bcrypt Forge has a full dictionary map described as rainbow precomputation; this lab adds actual column-dependent rainbow chains. Cryptanalytic collisions and length extension remain separate demos.
-
 ## Build & Verify
 
 ```sh
@@ -80,12 +74,6 @@ Pages, PRs and grouped Dependabot auto-merge use the entire gate; automated merg
 A measured hash calibration sets a 12–24-bit interaction cap. Searches also enforce time/evaluation limits; letter hashes can be slower. Counts exclude independent verification. Multicollision costs count each H1 compression and H2 evaluation, while naive work above the two-million-call budget is explicitly extrapolated from the measured rate. Chain construction is capped at one million hashes. Timings describe this browser, not production-size SHA-256.
 
 The Crypto Lab catalog integration records this lab’s concept, level, source evidence and fleet automation. Playwright port 4225 is reserved for this lab in the fleet registry; strictPort is enforced and existing servers are never reused.
-
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
 
 ### Multicollision correction
 
@@ -120,9 +108,34 @@ Mutation restoration hashes the JavaScript files listed by each fresh Vite build
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **SHA-256 construction.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function standard for SHA-256.
 - **HMAC construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The keyed-hash authentication specification for the HMAC component.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/)
+- [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/)
+- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
+- [DNSSEC Chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/)
+- [Feistel Forge](https://systemslibrarian.github.io/crypto-lab-feistel-forge/)
+- [Grover](https://systemslibrarian.github.io/crypto-lab-grover/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+Also connected: [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/), [KDF Arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/), [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/), [Log Forge](https://systemslibrarian.github.io/crypto-lab-log-forge/).
+
+Source review used the sibling commits pinned in the brief. Bcrypt Forge has a full dictionary map described as rainbow precomputation; this lab adds actual column-dependent rainbow chains. Cryptanalytic collisions and length extension remain separate demos.
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

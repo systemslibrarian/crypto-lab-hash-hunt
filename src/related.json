@@ -1,0 +1,8 @@
+[
+  { "id": "collision-vault", "title": "Collision Vault" },
+  { "id": "babel-hash", "title": "Babel Hash" },
+  { "id": "hash-zoo", "title": "Hash Zoo" },
+  { "id": "dnssec-chain", "title": "DNSSEC Chain" },
+  { "id": "feistel-forge", "title": "Feistel Forge" },
+  { "id": "grover", "title": "Grover" }
+]
