@@ -1,0 +1,322 @@
+{
+  "recordedAt": "2026-12-27T23:20:15.482Z",
+  "testFile": "src/challenge/letter-swindle.test.ts",
+  "sourceSha256": "641c41ec924c89a94fb3b474c034f46a3f46f922c84387e1d5529c3b2245af6d",
+  "baselineArtifactSha256": "3e3417efb46286d74938c38470464350aaac761dff14da341bf1728e08a59af1",
+  "restoredArtifactSha256": "3e3417efb46286d74938c38470464350aaac761dff14da341bf1728e08a59af1",
+  "mutations": [
+    {
+      "name": "the letter of this case is dropped from the win",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "0aae671eec184b1d62fe11e1d60902a109cc44f5ee4057c1346456102fe95353",
+      "failedTest": "needs a signature, a letter of this case, one short digest and an accepted tag, each on its own"
+    },
+    {
+      "name": "the lab’s own pair check is dropped from the win",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "c781b97f53e056a6845a3c0b8a95a8b30079383e3f5f7ec32b9cca2dbd763dd4",
+      "failedTest": "needs a signature, a letter of this case, one short digest and an accepted tag, each on its own"
+    },
+    {
+      "name": "the accepted tag is dropped from the win",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "af0a7fb6b8909ce09bebe6db7c23695d15cebda653deff515c9a6e68b16d0e50",
+      "failedTest": "needs a signature, a letter of this case, one short digest and an accepted tag, each on its own"
+    },
+    {
+      "name": "equal leading bits are not checked",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "eca9188461d2610fda7697c153350ddc5a40240297e433c187cb3aec6c09c7ea",
+      "failedTest": "needs a signature, a letter of this case, one short digest and an accepted tag, each on its own"
+    },
+    {
+      "name": "the whole digests may agree",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "821053d405158e27502c93bf3fff031f2f849f3c91ef33df2325d1a392591f0e",
+      "failedTest": "needs a signature, a letter of this case, one short digest and an accepted tag, each on its own"
+    },
+    {
+      "name": "the lab’s own pair check is not consulted",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "8f405fef30feb096797958f1834d0c881040a051d01b7aecd2ca9aa5f80d5be5",
+      "failedTest": "needs a signature, a letter of this case, one short digest and an accepted tag, each on its own"
+    },
+    {
+      "name": "every tag is accepted",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "ff57127d4acc2362d8af572a37a4d41621245a359018e8beec1750cb362c5279",
+      "failedTest": "needs a signature, a letter of this case, one short digest and an accepted tag, each on its own"
+    },
+    {
+      "name": "any text with the same leading bits counts as the letter",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "cdea048e3ae3b409db52624fe17bec84e29eebb1691c4e045b5ec7fe0751a617",
+      "failedTest": "needs a signature, a letter of this case, one short digest and an accepted tag, each on its own"
+    },
+    {
+      "name": "a dismissal letter also counts as the answer",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "8b6a026b19ace9d397c6802b7c0a8ba413acf8c9de073e84debe8520a60029cd",
+      "failedTest": "needs a signature, a letter of this case, one short digest and an accepted tag, each on its own"
+    },
+    {
+      "name": "the digest of a letter is remembered as zero",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "1ee5df0e798b07e7b064ac7603b63b9157fd401ff9312c538e3221014cd82723",
+      "failedTest": "is won by the two-pile search in fresh games and never by the whole-digest control"
+    },
+    {
+      "name": "every game has the same case reference",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "d0ddc1531b06c25021297b13d5611cfc9d68c10831a11a98d0fd1163f1498691",
+      "failedTest": "draws a new case and a new key for every game"
+    },
+    {
+      "name": "every game reuses one key",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "ef3df01387588404ef000d035b3cdb3d00dadb999b32b2ec708c0512a4cf780b",
+      "failedTest": "draws a new case and a new key for every game"
+    },
+    {
+      "name": "the digests are shortened before they are sent",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "f43382e1dc9eb51cef0edd5971bc4d4c2fe53018456a09fc5cb0a2366334d0e4",
+      "failedTest": "reproduces the OpenSSL digests, the pinned tag and the published HMAC vector"
+    },
+    {
+      "name": "a different number of leading bits is signed",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "fd01e5f169ad329c33023766d0a39616b8fbead7ae417b458a658685629ced7e",
+      "failedTest": "states the constants, the limits and the values info() discloses"
+    },
+    {
+      "name": "twice as many wordings of each letter",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "17f97a45da31bfad30ad49ff168f9c6f7a4ce9363e59286994ff4ebf427621b1",
+      "failedTest": "states the constants, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() names a larger digest budget than the game allows",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "13a1435ff8723b702c03cfaa05b29fdd0ceaf6dbd71da81535d1eabcb7e7c392",
+      "failedTest": "states the constants, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() names a different batch size",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "358baf7c3d0a3bb534fd8bf78177e1770862ee3dd1136f3bf405f9cbfb046f06",
+      "failedTest": "states the constants, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() names the wrong first recommendation letter",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "de61e4b9c7290865e1ffd40df48d5e47fe5eab72cef9ab9a45151addc8a638f5",
+      "failedTest": "states the constants, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() names a different number of signed bits",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "e3d6947092eb2c722243153a97a94f3fb5d1e201ec217125a723d6449617f30b",
+      "failedTest": "states the constants, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() names a different number of wordings",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "923e2d6e49ef66d12630abf98c99634b27b47c9626258b77bd4cd88f41b97e85",
+      "failedTest": "states the constants, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() names the wrong first dismissal letter",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "c3fe50a3c4182175215a6f1119e897d7deae60fea7cd69dc1a92cb6211254783",
+      "failedTest": "states the constants, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() names a different letter budget",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "6f6a866bbb80c6c30e5229d61375f149e21a25d8c618f93a53c32254f3f2f557",
+      "failedTest": "states the constants, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() names a different number of signatures",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "cfc3bb06474703b5b6b5ebb5ded632026c6a8c8b3393a4c5028b18174648ca52",
+      "failedTest": "states the constants, the limits and the values info() discloses"
+    },
+    {
+      "name": "info() discloses the case reference",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "816b272fa5df13b534699075b9d4bcf8acc9536b15c86521dfc3d41f601f6cd0",
+      "failedTest": "states the constants, the limits and the values info() discloses"
+    },
+    {
+      "name": "a letter is shown before the signature",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "f6382c0b9aa298552d33eb8fd15f9a08f48c2e1563511445c230dce06fef6389",
+      "failedTest": "keeps the case reference hidden until the committee has signed"
+    },
+    {
+      "name": "digests are given after the signature",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "c5a55b9e2dfab985b10166d0758eb1bc422167551827d113d82d4af67980dc07",
+      "failedTest": "keeps the case reference hidden until the committee has signed"
+    },
+    {
+      "name": "the committee also signs a recommendation letter",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "c09c12f6a5f0819d6896f86d9686ef31d557fb5a287e7a5eccbd8484a36d0f56",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "one call may carry any number of letters",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "793d8bdda71144bc227ac7bacc84d1fd144cb570129d89a305bb4285bae49d01",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "the digest budget is not enforced",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "1d8fd7696aa544c34a1b443642c7bb7a1173fcc4bac561f6f9d5f13b4987f176",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "the letter budget is not enforced",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "59e692a6c526a619b492c39029162c4b39035b11bcd02733d2c4489d88f6ff9e",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "bafc0dfe5940cba2a8b5da00091bc9342139f187eb12ea1ebd997f2dbd037ad8",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "more than one signature per game",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "363469de5be24a80e5e0bc63ad8f844059fcc78a6c561b948074869f718b2120",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "248979642d46ee4511b4226f85e7263111c05cffc894a14a7636840ef04a613f",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "letter number 65536 is accepted",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "8965c9ba07b6b0bc5f63ae54b1f212003fd54c6e46bdce7c4deefbdc2f23a7fe",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "a fractional letter number is accepted",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "79d914c3e8d731387989640004760c1f61bcbd36cf3a58fc85e39535d5b44f2c",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "the first recommendation letter can be signed",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "902a68f243967bd76b503c995b3bef79fbdde6fcd5a58d1162c5e323dcf6581c",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "a letter number outside the range is accepted",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "1c702e300d7f06a27d1a37fdd267483757f71ddd024a426a00fcae84da99b754",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "a list of two values is accepted as the pair",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "0079fa49e7feb9ac517328de17a3704219f8a5ff4dbcc884e3f7ccf94003dc35",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "an empty letter is accepted",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "62dd10184bffeb146dc26f99106d0e7c7ea0045a6416554d22fc80c3a015bdc6",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "a letter longer than any letter of the game is accepted",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "f52b9a99e7c5687a14a9be4f96e74ccf55a461162a6fc48945ab53c26e18ea50",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "a tag of any length is accepted",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "467dd8fccbfea671f96e497dbaba31e546a578e3e882452761812f3bf970cf81",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "bytes that are not text are repaired instead of refused",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "38213246baece16f11fa936cc5237c9ebefa489065524316237b4e5746afc629",
+      "failedTest": "stops the game on a wrong return type, a wrong argument or an exceeded limit"
+    },
+    {
+      "name": "a byte-order mark in front of the letter is dropped",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "7fda8e501459a323faa69a568185fdef3d385086667e8d58f08b190c2f781492",
+      "failedTest": "needs a signature, a letter of this case, one short digest and an accepted tag, each on its own"
+    },
+    {
+      "name": "a missing signature is explained as something else",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "a2e7a14b5205ced25b37e2a1e2525e94fc8457e5f1b61fee1e316c4f02120b67",
+      "failedTest": "explains the first condition that failed"
+    },
+    {
+      "name": "a letter of another case is explained as something else",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "37c1680e2a66bc7d309f1282b7081fc1765bb2a449900dbd57d12568d75a4832",
+      "failedTest": "explains the first condition that failed"
+    },
+    {
+      "name": "a pair the lab refuses is explained as something else",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "00b36596239934b0bd1c0f5a976bae8495ae75fc48c43b48d6ab60a9de7835c4",
+      "failedTest": "explains the first condition that failed"
+    },
+    {
+      "name": "a refused tag is explained as something else",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "ff807f769c869423d59f066a5da6b112956b3f05a22312c2b785aca4e8d7fcf5",
+      "failedTest": "explains the first condition that failed"
+    },
+    {
+      "name": "different digests are explained as something else",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "d15c05b846e63bc292e0a11bf0f530cac700c29a9150899528de689490c93e71",
+      "failedTest": "explains the first condition that failed"
+    },
+    {
+      "name": "one whole digest for both letters is explained as something else",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "00ec6f1069286a434b73255007142fa3527f22f7b239760b3af6d093a57ca5ed",
+      "failedTest": "explains the first condition that failed"
+    },
+    {
+      "name": "the signed letter’s digest is left out of the record",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "7a1c9990504af00b1e6285f46cdaacf721b9b73a1a6a6b3968e5b87b1a9e1647",
+      "failedTest": "records what happened after the game"
+    },
+    {
+      "name": "the record forgets which letter was returned",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "4ae0dfcb73587a3b4f90e9879f02faa1ec1d46c6761c148ccab499fa4a5ad160",
+      "failedTest": "records what happened after the game"
+    },
+    {
+      "name": "the record forgets how many letters were hashed",
+      "file": "src/challenge/letter-swindle.ts",
+      "artifactSha256": "158f0b3792786736aa3fddeab3b44410d7802838b4ced3f88c95943d3a8b107b",
+      "failedTest": "records what happened after the game"
+    }
+  ],
+  "allKilled": true
+}

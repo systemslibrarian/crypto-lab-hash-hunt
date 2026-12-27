@@ -4,7 +4,7 @@ Generic hash attacks · birthday · Floyd · time–memory tradeoffs
 
 ## What It Is
 
-A browser laboratory that deliberately shortens SHA-256, then runs real generic attacks on the shortened output. Find collisions, produce meaningfully different colliding letters, transfer a real HMAC tag between them, and compare exhaustive search, full lookup, Hellman chains and rainbow chains. A length-strengthened toy Merkle–Damgård construction then chains real compression collisions into 2^b messages and applies Joux’s attack to H1‖H2. A separate exhibit measures hash-table flooding with chosen inputs and a secret keyed mapping. This is a teaching demo, not production cryptography, and it does not attack full SHA-256.
+A browser laboratory that deliberately shortens SHA-256, then runs real generic attacks on the shortened output. Find collisions, produce meaningfully different colliding letters, transfer a real HMAC tag between them, and compare exhaustive search, full lookup, Hellman chains and rainbow chains. A length-strengthened toy Merkle–Damgård construction then chains real compression collisions into 2^b messages and applies Joux’s attack to H1‖H2. A separate exhibit measures hash-table flooding with chosen inputs and a secret keyed mapping. The last tab is a **Challenge**: you write Gideon Yuval's 1979 two-family swindle yourself, in Python, inside the page, and measure how often it wins. A committee signs only the leading 16 bits of a letter's digest, and your program has to make one tag cover both a dismissal letter and a recommendation letter. This is a teaching demo, not production cryptography, and it does not attack full SHA-256.
 
 Built to the [Crypto Lab master template](https://github.com/systemslibrarian/crypto-lab/blob/main/audits/_MASTER-TEMPLATE.md). The original brief is included. Shared fleet UI and accessibility machinery derives from MIT-licensed work by Paul Clark.
 
@@ -17,6 +17,53 @@ Built to the [Crypto Lab master template](https://github.com/systemslibrarian/cr
 5. **Salt experiment:** precompute before drawing fresh salts; distinguish bucket matches, verified preimages, and original passwords.
 6. **Multicollisions:** chained compression collisions, 2^b same-digest messages, and an H1‖H2 collision measured against the naive cost.
 7. **Hash-table flood:** search distinct names that start in one public bucket, insert them by linear probing, then compare slot visits for the same names under a fresh secret HMAC-SHA-256 mapping. This is a table attack, not a cryptographic digest collision or an implementation of SipHash.
+8. **Challenge:** write the meaningful-forgery attack yourself in Python, in the page, and measure it over fresh games.
+
+## Challenge: make one tag cover two letters
+
+The Challenge is the last tab, at `#challenge`. The student writes
+`def forge(oracle) -> tuple[bytes, bytes]` and returns the text of a recommendation letter
+together with the tag the committee gave for a dismissal letter.
+
+**What the program receives.** A fresh game draws a case reference, which stands in the
+first line of every letter of that game, and a fresh non-extractable HMAC-SHA-256 key. The
+oracle offers four calls: `info()` for the public facts; `digests(numbers)` for the whole
+32-byte SHA-256 digest of each named letter, at most 512 numbers per call and 2,048 letters
+per game, and only before the signature; the one counted call `sign(number)`, which signs a
+dismissal letter (numbers 0 to 32,767) and returns its 32-byte tag; and `letter(number)` for
+one letter as text, at most 8 per game, and only after the signature. Recommendation
+letters have the numbers 32,768 to 65,535. A game allows 64 free calls. The letters are
+this lab's own letters, and the committee signs only the leading bits of the digest, as in
+the Meaningful forgery tab, here always 16 bits.
+
+**Why the order is fixed.** `info()` does not give the case reference, and no letter text
+is shown before the signature. Otherwise a program could read the reference, rebuild all
+65,536 letters, hash them itself and run a plain second-preimage search: matching one fixed
+dismissal letter against all 32,768 recommendation letters wins about 39% of games
+(1 − e^(−1/2)) without the birthday idea. With the order fixed, the only way to learn a
+digest before choosing the letter to be signed is `digests(numbers)`, within the 2,048-letter
+budget, and every letter the program can return is one whose digest it asked for.
+
+**The win rule.** Four conditions, each explained on its own: the committee signed a
+dismissal letter; the returned message is a recommendation letter of this case whose digest
+the program asked for; the lab's own `verifyMeaningful` accepts the pair, so the two letters
+agree on their leading 16 bits while their whole SHA-256 digests differ; and the lab's own
+HMAC verifier accepts the tag on the returned letter.
+
+**Predicted results.** With 2^16 = 65,536 short digests, 1,024 wordings of each letter give
+1,024 × 1,024 cross pairs and about 16 expected matches, so the worked solution wins
+essentially every game (the chance of finding no pair is about e^-16). The starter signs a
+dismissal letter and returns that same letter, so it wins none. The control is the solution
+with Yuval's shortcut taken out: it compares the whole 32-byte digest instead of the two
+bytes the committee signs, finds no pair inside the same budget, and wins none. A program
+with no idea at all wins one game in 65,536. A program that hashes one dismissal letter and
+2,047 recommendation letters looking for a match to that one wins about 3% of games
+(1 − (1 − 2^−16)^2047).
+
+**The kit.** `python/` holds the same game for a student's own computer: `oracle.py`,
+`run_game.py`, the starter, the worked solution, fixtures checked against the OpenSSL
+command line and RFC 4231, and `python/README.md`. The page serves it as
+`hash-hunt-python-kit.zip`.
 
 ## When to Use It
 
@@ -61,11 +108,15 @@ npm run build
 npx playwright install chromium
 npm run test:e2e
 npm run test:mutations
+npm run test:challenge-mutations
 ```
 
-37 executed unit cases cover SHA-256, all truncation widths, RFC 4231's long-key/long-data HMAC example, Floyd predecessors, independently checked collisions, meaningful methods, chain inversion, salt timing, complete and sampled Joux fork enumeration, both H2 cascade modes, exact call accounting, import boundaries, and hash-table probes. The flood tests recheck HMAC bucket starts independently with Node's HMAC and count wraparound in linear probing. The exact 163-byte NIST CAVP LongMsg fixture and provenance are in `src/hash/sha256-longmsg-1304.json`. The official ZIP was inaccessible locally; a preserved NIST response file from TclTLS was independently checked with platform SHA-256. No current-ZIP comparison or coverage percentage is claimed.
+`npm test` runs the take-home kit's 35 Python cases first, then the browser unit suite.
+The kit cases reproduce the OpenSSL digests and tags and the published RFC 4231 HMAC
+vector, play the Challenge's win conditions one at a time, enforce every limit and the fixed order of calls, and run
+`run_game.py` as a command. 46 executed unit cases cover SHA-256, all truncation widths, RFC 4231's long-key/long-data HMAC example, Floyd predecessors, independently checked collisions, meaningful methods, chain inversion, salt timing, complete and sampled Joux fork enumeration, both H2 cascade modes, exact call accounting, import boundaries, hash-table probes, and the Challenge's own game: its constants, the OpenSSL fixture, the two-pile search winning fresh games while the whole-digest control loses, fresh randomness per game, each win condition on its own, every explanation, the refusals and limits, the case reference kept hidden until the signature, and the post-game record. The flood tests recheck HMAC bucket starts independently with Node's HMAC and count wraparound in linear probing. The exact 163-byte NIST CAVP LongMsg fixture and provenance are in `src/hash/sha256-longmsg-1304.json`. The official ZIP was inaccessible locally; a preserved NIST response file from TclTLS was independently checked with platform SHA-256. No current-ZIP comparison or coverage percentage is claimed.
 
-Twenty-three browser claims use Node SHA-256 to recheck displayed inputs, recovered preimages, every fork transition, sampled multicollision messages, both H2 modes, the final H1‖H2 pair, cost sums and extrapolation. The hash-table claim checks that 24 public collisions cost 300 slot visits and the displayed first eight rows show the expected growing probes. Twenty-four mutations must pass baseline, build, move bundle bytes, fail a named test, restore, and pass again. Accessibility exercises every multicollision state and the hash-table panel at 1280/320 pixels with the unchanged fleet contrast/non-text oracles. Browser QA runs in CI when supported local browser control is unavailable.
+Twenty-three browser claims use Node SHA-256 to recheck displayed inputs, recovered preimages, every fork transition, sampled multicollision messages, both H2 modes, the final H1‖H2 pair, cost sums and extrapolation. The hash-table claim checks that 24 public collisions cost 300 slot visits and the displayed first eight rows show the expected growing probes. Thirteen more browser tests drive the Challenge panel: its shared layout and placement, the Challenge links and the Challenge tab, the starter and the worked solution over ten fresh games each, the control, misuse and limits, a shared link, and axe at 1280, 380 and 320 pixels. Twenty-four mutations must pass baseline, build, move bundle bytes, fail a named test, restore, and pass again, and 52 more deliberate mistakes in the Challenge game must each make the test named as their owner fail (`npm run test:challenge-mutations`). Accessibility exercises every multicollision state, the hash-table panel and the Challenge panel (arrival, every folded part open, a finished game and a run stopped by an error) at 1280/320 pixels with the unchanged fleet contrast/non-text oracles. Browser QA runs in CI when supported local browser control is unavailable.
 
 Pages, PRs and grouped Dependabot auto-merge use the entire gate; automated merges explicitly dispatch deployment.
 

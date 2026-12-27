@@ -203,7 +203,9 @@ export async function assertListSemantics(page: Page): Promise<void> {
 export async function boot(page: Page, theme: 'dark' | 'light' = 'dark'): Promise<void> {
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // Init scripts run in every frame, and the sandboxed Python frame has no localStorage:
+  // touching it there throws, and that error would be collected as a page error.
+  await page.addInitScript((t) => { if (window.top !== window) return; localStorage.setItem('theme', t); }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -215,9 +217,11 @@ export async function boot(page: Page, theme: 'dark' | 'light' = 'dark'): Promis
   await expect(page.locator('a.cl-skip-link')).toHaveAttribute('href', '#app');
   await expect(page.locator('#app')).toHaveCount(1);
   await expect(page.locator('#theme-toggle, #themeToggle, .theme-toggle, .theme-toggle-btn, [data-theme-toggle], #cl-theme-toggle')).toHaveCount(0);
-  await expect(page.locator('[role="tab"]')).toHaveCount(7);
-  await expect(page.locator('#app .panel')).toHaveCount(1);
-  await expect(page.locator('#app .panel')).not.toBeEmpty();
+  await expect(page.locator('[role="tab"]')).toHaveCount(8);
+  // The Challenge keeps its own panel beside the exhibits' shared one; both are .panel.
+  await expect(page.locator('#app .panel')).toHaveCount(2);
+  await expect(page.locator('#app #panel.panel')).not.toBeEmpty();
+  await expect(page.locator('#app #panel-challenge[hidden]')).toHaveCount(1);
   await expect(page.locator('#q')).toHaveValue('23');
   await expect(page.locator('#N')).toHaveValue('365');
   await expect(page.locator('#runs')).toHaveValue('100');

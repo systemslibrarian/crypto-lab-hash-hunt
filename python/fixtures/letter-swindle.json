@@ -1,0 +1,30 @@
+{
+  "source": "The letter texts are this lab's own letters for the pinned case reference. The expected digests and tags were computed outside the lab and outside this kit.",
+  "computed_with": "OpenSSL 3.0.13 command line: 'openssl dgst -sha256' for the digests and 'openssl dgst -sha256 -mac HMAC -macopt hexkey:<key>' for the tags, each cross-checked with Python 3 hashlib/hmac in a scratch folder. Neither the lab's TypeScript nor this kit produced these values. rfc4231_case1 is the published HMAC-SHA-256 test case 1 of RFC 4231 (key 0x0b repeated 20 times, data \"Hi There\"), reproduced here with both tools; the RFC text itself could not be opened from this machine, so no section of it is quoted. forged_text is a short note that is not a letter of the case and whose SHA-256 begins with the same two bytes; it was searched for with Python 3 hashlib in a scratch folder.",
+  "bits": 16,
+  "letters_per_type": 32768,
+  "first_recommendation": 32768,
+  "case": "0f1e2d3c4b5a6978",
+  "dismissal_number": 283,
+  "recommendation_number": 32829,
+  "other_recommendation_number": 32768,
+  "dismissal_letter": "Our reference is 0f1e2d3c4b5a6978.\n\nDear Committee,\n\nAlice is dismissed from employment. Her employment must end.\n\nWe thoroughly reviewed the professional history. This is our plain formal decision today. We deliberately completed a full review of the relevant details. A fair process supports this final written statement. The decision is direct and confirmed.\n\nsincerely,\nThe committee",
+  "recommendation_letter": "Our reference is 0f1e2d3c4b5a6978.\n\nDear Committee,\n\nI recommend Alice for promotion. Her employment should continue.\n\nWe thoroughly considered the workplace history. This is our plain official decision today. We thoughtfully completed a full review of the relevant details. A fair process supports this final written statement. The decision is direct and confirmed.\n\nsincerely,\nThe committee",
+  "other_recommendation_letter": "Our reference is 0f1e2d3c4b5a6978.\n\nDear Committee,\n\nI recommend Alice for promotion. Her employment should continue.\n\nWe carefully considered the professional record. This is our clear formal decision today. We thoughtfully completed a full review of the relevant details. A fair process supports this final written statement. The decision is direct and confirmed.\n\nsincerely,\nThe committee",
+  "forged_text": "I recommend Alice for promotion. Her employment should continue. Forged note 43083.",
+  "dismissal_sha256": "225576a9d2079708c0cb75d41f29398540bb835d13acbce45a9b19a25c467804",
+  "recommendation_sha256": "2255e050282a1801f0b1b9b30affd17806317d578d249c8448bd0b188331b79b",
+  "other_recommendation_sha256": "c97937729c331346e52384b1aab8de5347dbb9278a43c56616a5cb469d1fc3c1",
+  "forged_text_sha256": "225509a2e04b3cde944a87aa3b8716a4fa53d0bc830710b4a0de6b774604befb",
+  "shared_short_digest_hex": "2255",
+  "shared_short_digest": 8789,
+  "other_short_digest_hex": "c979",
+  "hmac_key_hex": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+  "tag_over_shared_short_digest_hex": "5cbd2324dbf155840d74d23f7ef9f135486bb3ec7e7c29efcbf80da1db2f3a98",
+  "tag_over_other_short_digest_hex": "df03ed5511b04f776c4acc9cb2c8f8c93e51ae30451b5c1fe190ea0226213d1e",
+  "rfc4231_case1": {
+    "key_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+    "data": "Hi There",
+    "hmac_sha256_hex": "b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7"
+  }
+}
